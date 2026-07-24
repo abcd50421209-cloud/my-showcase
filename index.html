@@ -1,0 +1,417 @@
+<!DOCTYPE html>  
+<html lang="zh-TW"> 
+<head>
+    <!-- 網頁編碼設定為 UTF-8，防止中文顯示出亂碼 -->
+    <meta charset="UTF-8">
+    <!-- 響應式網頁設定：讓網頁在手機、平板與電腦上能自動調整合適的寬度與比例 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <!-- 瀏覽器分頁上面顯示的標題 -->
+    <title>Aidne Lee | Frontend & Video Showcase</title> 
+    
+    <!-- 引入 Google Fonts 外建字型：Orbitron (科技風格字體)、Noto Sans TC (繁體中文)、Roboto (無襯線英文) -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+TC:wght@300;400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">  
+    
+    <!-- CSS 樣式控制區塊 -->
+    <style>
+        /* 全域變數設定：集中管理主題色彩，方便後續統一修改 */
+        :root {
+            --primary-red: #ff0000;  /* 主色調：亮紅色 */
+            --dark-red: #8b0000;     /* 深紅色 */
+            --bg-black: #050505;     /* 主背景色：極深黑 */
+            --card-black: #111111;   /* 卡片背景色：暗黑 */
+            --text-gray: #888888;    /* 次要文字灰色 */
+        }
+
+        /* 全域重設：清除所有元素的預設外邊距(margin)與內襯(padding)，並將邊框大小納入寬高計算 */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        /* 網頁主體 Basic 設定 */
+        body {
+            background-color: var(--bg-black);
+            color: white;
+            font-family: 'Roboto', 'Noto Sans TC', sans-serif;
+            min-height: 100vh; /* 確保 body 最少撐滿 100% 視窗高度 */
+            display: flex;
+            flex-direction: column; /* 讓內容由上至下垂直排列 */
+            justify-content: space-between; /* 頂部、中間、底部彈性推開 */
+            overflow-x: hidden; /* 隱藏水平方向的滾動條，防止頁面左右滑動 */
+        }
+
+        /* 背景氛圍感：在螢幕中央製作一個紅色的微光漸層 */
+        .bg-glow {
+            position: fixed; /* 固定在螢幕畫面上，不隨滾動移動 */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* 精準置中 */
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,0,0,0.12) 0%, rgba(0,0,0,0) 70%); /* 放射狀紅色漸層 */
+            z-index: -1; /* 放至底層，不擋住任何文字內容 */
+            pointer-events: none; /* 讓滑鼠點擊穿透，不影響按鈕點擊 */
+        }
+
+        /* 頂部導覽列 (Nav Bar) */
+        nav {
+            display: flex;
+            justify-content: space-between; /* 左右元素排至最左與最右 */
+            align-items: center; /* 垂直置中對齊 */
+            padding: 20px 60px;
+            border-bottom: 1px solid #1a1a1a; /* 底部細分隔線 */
+        }
+
+        /* 頂部 Logo 樣式 */
+        .logo {
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5); /* 文字霓虹發光效果 */
+        }
+
+        /* 畫面中間的主視覺區塊 (Hero Area) */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+            flex-grow: 1; /* 自動吸收剩餘空間，讓內容垂直置中 */
+        }
+
+        /* 大標題上方的小字副標題 */
+        .hero .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            letter-spacing: 4px; /* 字間距拉開 */
+            text-transform: uppercase; /* 強制轉為大寫字母 */
+            margin-bottom: 10px;
+        }
+  
+        /* 主標題：Aidne Lee */
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            letter-spacing: 3px; /* 字距設定 */
+            margin-bottom: 20px;
+            /* 文字金屬感漸層效果 */
+            background: linear-gradient(to bottom, #ffffff 30%, #666666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 專案情境簡述文字 */
+        .story-desc {
+            max-width: 600px;
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.6; /* 行高增加，方便閱讀 */
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* 簡述文字中的重點紅字 */
+        .story-desc span {
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        /* 播放按鈕的點擊外框區域 */
+        .play-trigger {
+            cursor: pointer; /* 懸停時滑鼠游標變成手勢 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease;
+            margin-bottom: 40px;
+        }
+
+        /* 圓形播放按鈕外框 */
+        .play-icon {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--primary-red);
+            border-radius: 50%; /* 圓形 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite; /* 套用呼吸燈動畫 */
+        }
+
+        /* 利用 CSS 三角形原理畫出內部的「播放箭頭」 */
+        .play-icon::after {
+            content: '';
+            border-style: solid;
+            border-width: 10px 0 10px 18px; /* 切出三角形形狀 */
+            border-color: transparent transparent transparent var(--primary-red);
+            margin-left: 5px; /* 微調讓箭頭目測置中 */
+            transition: border-color 0.3s ease;
+        }
+
+        /* 滑鼠移至播放按鈕時的懸停特效 (Hover) */
+        .play-trigger:hover {
+            transform: scale(1.05); /* 整體稍微放大 1.05 倍 */
+        }
+
+        .play-trigger:hover .play-icon {
+            background: var(--primary-red); /* 背景填滿紅色 */
+            box-shadow: 0 0 30px var(--primary-red); /* 發光加強 */
+            animation: none; /* 懸停時暫停呼吸燈動畫 */
+        }
+
+        .play-trigger:hover .play-icon::after {
+            border-color: transparent transparent transparent black; /* 三角形箭頭變黑色 */
+        }
+
+        /* 按鈕下方的 WATCH SHOWCASE 文字 */
+        .play-trigger span {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-red);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        /* 規格卡片區塊 (Grid 網格佈局) */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 平分為 3 欄 */
+            gap: 15px; /* 卡片之間的間隙 */
+            max-width: 750px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* 單張規格卡片樣式 */
+        .spec-card {
+            background: var(--card-black);
+            border: 1px solid #222;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: left;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        /* 滑鼠移至卡片時的向上浮動效果 */
+        .spec-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-3px);
+        }
+
+        /* 卡片標題文字 */
+        .spec-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--primary-red);
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* 卡片內文說明 */
+        .spec-value {
+            font-size: 0.85rem;
+            color: #e0e0e0;
+            line-height: 1.4;
+        }
+
+        /* 右下角跳轉分頁按鈕 */
+        .nav-btn {
+            position: fixed; /* 固定在右下角 */
+            bottom: 30px;
+            right: 30px;
+            padding: 12px 25px;
+            background: rgba(255, 0, 0, 0.1);
+            color: var(--primary-red);
+            border: 1px solid var(--primary-red);
+            text-decoration: none; /* 移除超連結下劃線 */
+            font-size: 0.8rem;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            z-index: 100;
+        }
+
+        /* 右下角按鈕懸停效果 */
+        .nav-btn:hover {
+            background: var(--primary-red);
+            color: black;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+
+        /* 影片彈窗遮罩背景 (Modal Overlay) */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92); /* 暗色半透明 */
+            display: none; /* 初始狀態為隱藏 */
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(8px); /* 後方毛玻璃模糊效果 */
+        }
+
+        /* 影片播放器容器 */
+        .modal-content {
+            position: relative;
+            width: 80%;
+            max-width: 900px;
+            aspect-ratio: 16 / 9; /* 強制保持 16:9 影片比例 */
+            border: 1px solid #333;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.25);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* 讓嵌入的 YouTube iframe 填滿容器 */
+        .modal-content iframe {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 彈窗右上角的關閉按鈕 (X) */
+        .close-btn {
+            position: absolute;
+            top: -45px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        /* 關閉按鈕懸停效果：變紅並旋轉 90 度 */
+        .close-btn:hover {
+            color: var(--primary-red);
+            transform: rotate(90deg);
+        }
+
+        /* 呼吸燈 Keyframes 動畫定義 */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(255, 0, 0, 0.6); }
+            100% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.2); }
+        }
+
+        /* RWD 響應式調整：當螢幕寬度小於 768px (如手機) 時改變排版 */
+        @media (max-width: 768px) {
+            nav { padding: 20px; }
+            .hero h1 { font-size: 2.8rem; }
+            .specs-grid { grid-template-columns: 1fr; max-width: 350px; } /* 3欄改為單欄 */
+            .modal-content { width: 92%; }
+            .nav-btn { bottom: 15px; right: 15px; padding: 8px 15px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 右下角切換頁面連結 -->
+    <a href="anime.html" class="nav-btn">GO TO ANIME PAGE →</a>
+
+    <!-- 背景發光特效圓圈 -->
+    <div class="bg-glow"></div>
+
+    <!-- 頁頭導覽列 -->
+    <nav>
+        <div class="logo">Aidne Lee 李遠清</div>
+        <div style="color:#555; font-size: 0.75rem; font-family: 'Orbitron';">EST. 2026</div>
+    </nav>
+
+    <!-- 主視覺內容區 -->
+    <main class="hero">
+        <p class="subtitle">Custom PC Build Showcase</p>
+        <h1>Aidne Lee</h1>
+
+        <!-- 情境描述與故事背景 -->
+        <p class="story-desc">
+            與朋友組裝新電腦的過程<br>紀錄結合影像剪輯與前端網頁設計<br>                    
+            呈現流暢質感與個人視覺風格。
+        </p>
+        
+        <!-- 播放觸發按鈕 -->
+        <div class="play-trigger" onclick="openModal()">
+            <div class="play-icon"></div>
+            <span>WATCH SHOWCASE</span>
+        </div>
+
+        <!-- 規格卡片區塊 -->
+        <div class="specs-grid">
+            <div class="spec-card">
+                <div class="spec-label">BUILD SPECS</div>
+                <div class="spec-value">
+                    Intel i7 Processor<br>
+                    NVIDIA RTX 3080<br>
+                    32GB RAM / Windows 11
+                </div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-label">ROLE & PROJECT</div>
+                <div class="spec-value">
+                    創作者：李遠清<br>
+                    主題：新機組裝紀錄<br>
+                    定位：前端 UI + 影片剪輯
+                </div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-label">RESOLUTION</div>
+                <div class="spec-value">
+                    1080P 60FPS<br>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 影片播放彈窗結構 -->
+    <div class="video-modal" id="videoModal" onclick="closeModal()">
+        <!-- event.stopPropagation() 防止點擊影片內部時誤觸背景關閉彈窗 -->
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="close-btn" onclick="closeModal()">&times;</div>
+            <iframe 
+                id="ytPlayer"
+                src="" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <!-- JavaScript 動態控制邏輯 -->
+    <script>
+        // 設定要播放的 YouTube 影片 ID
+        const videoId = "vfeSJjhCIr4"; 
+
+        // 開啟彈窗並播放影片
+        function openModal() {
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('ytPlayer');
+            // 將 src 設定為嵌入網址，並加上 autoplay=1 讓影片開啟時自動播放
+            player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            modal.style.display = 'flex'; // 顯示彈窗
+        }
+
+        // 關閉彈窗並停止影片
+        function closeModal() {
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('ytPlayer');
+            player.src = ""; // 清空 src，停止影片與聲音播放
+            modal.style.display = 'none'; // 隱藏彈窗
+        }
+
+        // 監聽鍵盤按下事件：如果按下 Esc 鍵，自動觸發關閉彈窗
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+    </script>
+</body>
+</html>
