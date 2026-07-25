@@ -1,241 +1,345 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!DOCTYPE html> <!-- 宣告文件類型為 HTML5 -->
+<html lang="zh-TW"> <!-- 設定網頁主語言為繁體中文 -->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aiden | 鬼滅之刃 專題</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8"> <!-- 設定網頁字元編碼為 UTF-8，防止中文亂碼 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 響應式設計 -->
+    <title>Aiden | 鬼滅之刃專題</title>
+    
+    <!-- 載入 Google 字型 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Orbitron:wght@700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
+    
     <style>
+        /* :root 設定全域 CSS 變數，方便統一管理顏色 */
         :root {
-            --primary-red: #ff2200; 
-            --dark-red: #550000;
-            --bg-black: #050505;
+            --red: #ff2200; /* 主題紅 */
+            --gold: #ffcc00; /* 亮金黃 */
+            --bg: #050505; /* 背景極深灰黑 */
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* 重設所有元素邊距、外邊距，並禁止使用者用滑鼠選取文字 */
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
 
+        /* 全域背景與排版設定 */
         body {
-            background-color: var(--bg-black);
-            color: white;
-            font-family: 'Noto Sans TC', 'Orbitron', sans-serif;
-            overflow: hidden;
-            height: 100vh;
-        }
-
-        /* --- 修正處 1：大背景設計樣式 --- */
-        .full-bg-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2; /* 放最底層 */
-            overflow: hidden;
-        }
-
-        .bg-image {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            /* 這是背景圖 */
-            background-image: url('https://v3-statics.mirrormedia.mg/images/20230206141742-f24678de9878389af854194c3d2f79d9-w2400.jpg'); 
-            background-size: cover;
-            background-position: center;
-            opacity: 0.35; /* 稍微調高一點點讓你比較好看出來 */
-            filter: brightness(0.3) contrast(1.3);
-            
-        }
-
-        /* 黑色漸層遮罩 */
-        .bg-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, transparent 20%, var(--bg-black) 100%);
-        }
-
-        /* 呼吸法氛圍背景 */
-        .bg-fire {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(255, 34, 0, 0.15) 0%, rgba(0,0,0,0) 70%);
-            z-index: -1;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 60px;
-            border-bottom: 1px solid #330000;
-            background: rgba(0,0,0,0.5); /* 讓選單背景深一點 */
-        }
-
-        .logo {
-            font-family: 'Orbitron', sans-serif;
-            color: var(--primary-red);
-            font-size: 1.5rem;
-            letter-spacing: 3px;
-            text-shadow: 0 0 15px var(--primary-red);
-        }
-
-        .switch-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            padding: 12px 25px;
-            background: rgba(255, 0, 0, 0.1);
-            color: var(--primary-red);
-            border: 1px solid var(--primary-red);
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-family: 'Orbitron', sans-serif;
-            transition: 0.3s;
-            border-radius: 5px;
-            z-index: 10000;
-        }
-
-        .switch-btn:hover {
-            background: var(--primary-red);
-            color: black;
-            box-shadow: 0 0 20px var(--primary-red);
-        }
-
-        .hero {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Noto Sans TC', sans-serif;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: calc(100vh - 80px);
-            text-align: center;
-            position: relative;
-            z-index: 10;
+            justify-content: space-between;
+            overflow-x: hidden;
         }
 
-        .hero h2 {
-            font-size: 1rem;
-            color: var(--primary-red);
-            letter-spacing: 8px;
+        /* 全螢幕背景圖與遮罩層 */
+        .full-bg {
+            position: fixed; inset: 0; z-index: -2; overflow: hidden;
+        }
+
+        /* 主背景圖片樣式 */
+        .bg-image {
+            width: 100%; height: 100%;
+            background: url('https://images7.alphacoders.com/112/1124237.jpg') center/cover;
+            opacity: 0.4;
+            filter: brightness(0.4) contrast(1.2);
+            transition: opacity 0.5s, background-image 0.5s;
+        }
+
+        /* 背景漸層遮罩 */
+        .bg-overlay {
+            position: absolute; inset: 0;
+            background: radial-gradient(circle, transparent 20%, var(--bg) 90%),
+                        linear-gradient(to bottom, rgba(5,5,5,0.6), var(--bg));
+        }
+
+        /* 火花 Canvas 背景 */
+        #particleCanvas {
+            position: fixed; inset: 0; pointer-events: none; z-index: -1;
+        }
+
+        /* 頂部導覽列 */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 40px;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 34, 0, 0.2);
+        }
+
+        /* Logo 樣式 */
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--red);
+            font-size: 1.6rem; font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px var(--red);
+        }
+
+        /* 導覽列右側副標題 */
+        .nav-info {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--red);
+            font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px;
+        }
+
+        /* 主要內容區域 (Hero Section) */
+        .hero {
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; padding: 40px 20px;
+        }
+
+        /* 小徽章 / 頂部小字 */
+        .hero-badge {
+            color: #ff6600; font-size: 0.85rem; font-weight: 700;
+            letter-spacing: 5px; margin-bottom: 10px;
+        }
+
+        /* 主標題 */
+        .hero h1 {
+            font-family: 'Shippori Mincho', serif;
+            font-size: 4rem; letter-spacing: 6px; margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255, 34, 0, 0.6);
+        }
+
+        .hero h1 span { color: var(--gold); }
+
+        /* 篇章切換按鈕區 */
+        .arc-selector {
+            display: flex; gap: 12px; justify-content: center; margin-bottom: 35px;
+        }
+
+        /* 篇章按鈕樣式 */
+        .arc-tab {
+            padding: 10px 24px;
+            background: rgba(20, 5, 5, 0.6);
+            border: 1px solid rgba(255, 34, 0, 0.3);
+            color: #ccc;
+            font-size: 0.9rem; font-weight: 700;
+            cursor: pointer; border-radius: 4px; transition: 0.3s;
+        }
+
+        /* 篇章按鈕懸停與選取狀態 */
+        .arc-tab:hover, .arc-tab.active {
+            background: var(--red);
+            border-color: var(--gold);
+            color: #fff;
+            box-shadow: 0 0 15px var(--red);
+        }
+
+        /* 預告片播放觸發區域 */
+        .play-trigger {
+            cursor: pointer; display: flex; flex-direction: column;
+            align-items: center; gap: 6px; transition: 0.3s;
             margin-bottom: 10px;
         }
 
-        .hero h1 {
-            font-size: 4.5rem;
-            letter-spacing: 5px;
-            margin-bottom: 30px;
-            color: #fff;
-            text-shadow: 4px 4px 10px rgba(0,0,0,0.8);
-        }
-
-        .play-trigger {
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
+        /* 圓形播放按鈕圖示外框 */
         .play-icon {
-            width: 80px;
-            height: 80px;
-            border: 2px solid var(--primary-red);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto 15px;
-            background: rgba(0,0,0,0.6);
+            width: 75px; height: 75px;
+            border: 2px solid var(--red); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            background: rgba(10, 0, 0, 0.8);
+            box-shadow: 0 0 15px rgba(255, 34, 0, 0.4); transition: 0.3s;
         }
 
+        /* 播放（三角形）箭頭 */
         .play-icon::after {
-            content: '';
-            border-style: solid;
+            content: ''; border-style: solid;
             border-width: 10px 0 10px 18px;
-            border-color: transparent transparent transparent var(--primary-red);
-            margin-left: 5px;
+            border-color: transparent transparent transparent var(--red);
+            margin-left: 4px; transition: 0.3s;
         }
 
+        /* 播放按鈕懸停效果 */
         .play-trigger:hover .play-icon {
-            background: var(--primary-red);
-            box-shadow: 0 0 30px var(--primary-red);
+            background: var(--red); border-color: var(--gold);
+            transform: scale(1.1); box-shadow: 0 0 30px var(--red);
         }
 
-        .play-trigger:hover .play-icon::after { border-color: transparent transparent transparent black; }
-
-        .video-modal {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            display: none; justify-content: center; align-items: center; z-index: 9999;
+        .play-trigger:hover .play-icon::after {
+            border-color: transparent transparent transparent #000;
         }
 
-        .modal-content {
-            position: relative; width: 70%; max-width: 800px; aspect-ratio: 16 / 9;
-            border: 2px solid var(--primary-red);
+        .play-text {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--red); font-size: 0.8rem;
+            letter-spacing: 1px; font-weight: 700;
         }
 
-        .close-btn {
-            position: absolute; top: -40px; right: 0; color: white; font-size: 2rem; cursor: pointer;
+        /* 經典台詞展示盒 */
+        .quote-box {
+            margin-top: 25px; max-width: 600px; padding: 12px 20px;
+            background: rgba(10, 0, 0, 0.5);
+            border-left: 3px solid var(--red); border-right: 3px solid var(--red);
+            font-size: 0.9rem; color: #ddd; letter-spacing: 1px; font-style: italic;
         }
 
+        /* 右下角懸浮按鈕 */
+        .switch-btn {
+            position: fixed; bottom: 25px; right: 25px;
+            padding: 10px 20px; background: rgba(20, 0, 0, 0.8);
+            color: var(--red); border: 1px solid var(--red);
+            text-decoration: none; font-size: 0.8rem;
+            font-family: 'Orbitron', sans-serif; font-weight: 700;
+            border-radius: 4px; transition: 0.3s; z-index: 100;
+        }
+
+        .switch-btn:hover {
+            background: var(--red); color: #000; box-shadow: 0 0 20px var(--red);
+        }
+
+        /* 頁尾 Footer */
+        footer {
+            padding: 15px; text-align: center;
+            font-size: 0.75rem; color: #666;
+            border-top: 1px solid rgba(255, 34, 0, 0.15);
+        }
+
+        /* 手機版響應式調校 */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .modal-content { width: 90%; }
-            nav { padding: 20px; }
+            nav { padding: 15px 20px; }
+            .hero h1 { font-size: 2.6rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 修正處 2：必須在 HTML 補上這三行，背景才會出現 -->
-    <div class="full-bg-container">
-        <div class="bg-image"></div>
+    <!-- 全螢幕背景區 -->
+    <div class="full-bg">
+        <div class="bg-image" id="bgImage"></div>
         <div class="bg-overlay"></div>
     </div>
 
-    <div class="bg-fire"></div>
+    <!-- 粒子火花動畫畫布 -->
+    <canvas id="particleCanvas"></canvas>
 
+    <!-- 右下角連結按鈕 -->
     <a href="index.html" class="switch-btn">GO TO GAMING PAGE →</a>
 
+    <!-- 頂部導覽列 -->
     <nav>
         <div class="logo">AIDEN</div>
-        <div style="color:var(--primary-red); font-size: 0.8rem;">鬼滅の刃 EDITION</div>
+        <div class="nav-info">EST. 2026</div>
     </nav>
 
+    <!-- 主要內容區 -->
     <main class="hero">
-        <h2>Demon Slayer: Kimetsu No Yaiba</h2>
-        <h1>鬼滅の刃遊郭編</h1>
-        
-        <div class="play-trigger" onclick="openModal()">
+        <div class="hero-badge">DEMON SLAYER</div>
+        <h1 id="mainTitle">鬼滅の刃 <span>無限列車編</span></h1>
+
+        <!-- 篇章切換頁籤 -->
+        <div class="arc-selector">
+            <button class="arc-tab active" onclick="switchArc(this, 'mugentrain')">無限列車編</button>
+            <button class="arc-tab" onclick="switchArc(this, 'entertainment')">遊郭編</button>
+        </div>
+
+        <!-- 播放影片觸發按鈕 -->
+        <div class="play-trigger" onclick="openYouTube()">
             <div class="play-icon"></div>
-            <p style="color: var(--primary-red); font-size: 0.8rem; letter-spacing: 2px;">WATCH MOVIE</p>
+            <p class="play-text" id="videoText">WATCH SHOWCASE</p>
+        </div>
+
+        <!-- 經典名言呈現區 -->
+        <div class="quote-box" id="quoteText">
+            「我會善盡我的職責！在這裡的每一個人，一個都不會死！」—— 煉獄杏壽郎
         </div>
     </main>
 
-    <div class="video-modal" id="videoModal" onclick="closeModal()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <div class="close-btn" onclick="closeModal()">&times;</div>
-            <iframe id="ytPlayer" width="100%" height="100%" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-        </div>
-    </div>
+    <!-- 頁尾版權宣告 -->
+    <footer>
+        &copy; 2026 AIDEN DEMON SLAYER FAN PROJECT.
+    </footer>
 
+    <!-- JavaScript 邏輯控制區 -->
     <script>
-        const videoId = "4grmHJ1MvYQ"; 
+        // 資料庫設定：只保留兩個篇章並放置指定 YouTube 影片 ID
+        const arcData = {
+            mugentrain: {
+                title: '鬼滅の刃 <span>無限列車編</span>',
+                bgUrl: 'https://images7.alphacoders.com/112/1124237.jpg',
+                quote: '「我會善盡我的職責！在這裡的每一個人，一個都不會死！」—— 煉獄杏壽郎',
+                videoId: 'dGjc_MaSBn0', // LiSA - 炎
+                videoText: 'WATCH SHOWCASE'
+            },
+            entertainment: {
+                title: '鬼滅の刃 <span>遊郭編</span>',
+                bgUrl: 'https://v3-statics.mirrormedia.mg/images/20230206141742-f24678de9878389af854194c3d2f79d9-w2400.jpg',
+                quote: '「華麗地去吧！音之呼吸——壹ノ型 轟！」—— 宇髄天元',
+                videoId: '4grmHJ1MvYQ', // Aimer - 殘響散歌
+                videoText: 'WATCH SHOWCASE'
+            }
+        };
 
-        // 修正處 3：補齊了網址字串
-        function openModal() {
-            document.getElementById('ytPlayer').src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-            document.getElementById('videoModal').style.display = 'flex';
+        let currentArc = 'mugentrain';
+
+        // 切換篇章邏輯
+        function switchArc(btn, arcKey) {
+            if (!arcData[arcKey]) return;
+            currentArc = arcKey;
+            const data = arcData[arcKey];
+
+            document.getElementById('mainTitle').innerHTML = data.title;
+            document.getElementById('quoteText').innerText = data.quote;
+            document.getElementById('videoText').innerText = data.videoText;
+
+            const bg = document.getElementById('bgImage');
+            bg.style.opacity = '0.1';
+            setTimeout(() => {
+                bg.style.backgroundImage = `url('${data.bgUrl}')`;
+                bg.style.opacity = '0.4';
+            }, 200);
+
+            document.querySelectorAll('.arc-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
         }
-        function closeModal() {
-            document.getElementById('ytPlayer').src = "";
-            document.getElementById('videoModal').style.display = 'none';
+
+        // 開啟對應 YouTube 連結（開啟新分頁）
+        function openYouTube() {
+            const videoId = arcData[currentArc].videoId;
+            window.open(`https://www.youtube.com/watch?v=${videoId}`, '_blank');
         }
+
+        // --- 火花 (Particle) Canvas 動畫 ---
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+        window.addEventListener('resize', resize);
+        resize();
+
+        const particles = Array.from({ length: 35 }, () => ({
+            x: Math.random() * canvas.width,
+            y: canvas.height + Math.random() * 20,
+            size: Math.random() * 2 + 0.5,
+            speedY: Math.random() * 1.2 + 0.5,
+            speedX: (Math.random() - 0.5) * 0.6,
+            opacity: Math.random() * 0.8 + 0.2
+        }));
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(p => {
+                p.y -= p.speedY;
+                p.x += p.speedX;
+                p.opacity -= 0.002;
+                
+                if (p.y < -10 || p.opacity <= 0) {
+                    p.x = Math.random() * canvas.width;
+                    p.y = canvas.height + 10;
+                    p.opacity = Math.random() * 0.8 + 0.2;
+                }
+                
+                ctx.fillStyle = `rgba(255, 34, 0, ${p.opacity})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
     </script>
 </body>
 </html>
